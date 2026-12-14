@@ -1,0 +1,11 @@
+(() => {
+  const whatsappBase='https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig';
+  const reviewsData=[{name:'Marilisa zinnato',stars:5,date:'um mês atrás',comment:'Minha experiência com a EcoSpeed foi excelente! Produtos de qualidade, atendimento da Hadassa foi atencioso e o melhor preço muito bom. Estou muito satisfeita com a minha escolha e recomendo a todos. Superou minhas expectativas!'}];
+  const modelWa=name=>'https://api.whatsapp.com/send/?phone=554391783031&text='+encodeURIComponent('Olá! Tenho interesse na moto '+name+'. Gostaria de mais informações.')+'&type=phone_number&app_absent=0&utm_source=ig';
+  document.querySelectorAll('[data-whatsapp]').forEach(link=>{if(!link.hasAttribute('href'))link.href=whatsappBase;});
+  document.querySelectorAll('.about-section,.reviews-section,.location-section,.final-cta').forEach(section=>section.classList.add('reveal-on-scroll'));
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-inview');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal-on-scroll').forEach(section=>observer.observe(section));}else document.querySelectorAll('.reveal-on-scroll').forEach(section=>section.classList.add('is-inview'));
+  const target=document.querySelector('#reviewsContent');
+  if(target&&reviewsData.length){target.innerHTML=reviewsData.map(review=>`<article class="review-card"><span class="review-stars" aria-label="${review.stars} de 5 estrelas">${'★'.repeat(review.stars)}</span><b>${review.name}</b><time>${review.date}</time><p>${review.comment}</p></article>`).join('');}
+  document.querySelectorAll('.range-card').forEach(card=>{const name=card.querySelector('h3')?.textContent;if(!name)return;const link=document.createElement('a');link.className='range-whatsapp';link.href=modelWa(name);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tenho interesse neste modelo';card.querySelector('div:last-child')?.append(link);});
+})();
