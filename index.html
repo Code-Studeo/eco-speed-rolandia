@@ -6,16 +6,20 @@
   <meta name="theme-color" content="#06111F">
   <meta name="description" content="Explore a linha de motos elétricas Eco-speed em uma apresentação interativa 360 graus.">
   <title>ECO-SPEED — Mobilidade elétrica</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="image" href="assets/city-pro/view-01.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrf3fmu4kG.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="showroom.css">
   <link rel="stylesheet" href="institutional.css">
   <link rel="stylesheet" href="mobile.css">
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script type="module">
+    const loadModelViewer = () => import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js');
+    if ('requestIdleCallback' in window) requestIdleCallback(loadModelViewer, { timeout: 1500 });
+    else window.addEventListener('load', () => setTimeout(loadModelViewer, 300), { once: true });
+  </script>
   <script defer src="script.js"></script>
   <script defer src="viewer3d.js"></script>
   <script defer src="institutional.js"></script>
@@ -23,9 +27,9 @@
 <body class="ready" data-model="city-pro">
   <canvas id="gl" tabindex="0" aria-hidden="true"></canvas>
 <div class="showroom-atmosphere" aria-hidden="true"><span class="showroom-glow showroom-glow-cyan"></span><span class="showroom-glow showroom-glow-green"></span><span class="showroom-floor-grid"></span><span class="showroom-floor-ring"></span></div>
-  <model-viewer id="bikeViewer" loading="eager" camera-controls disable-zoom touch-action="pan-y" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" interpolation-decay="120" alt="Moto elétrica Eco-speed em visualização 3D interativa"><div class="viewer-progress" slot="progress-bar"></div></model-viewer>
+  <model-viewer id="bikeViewer" loading="eager" fetchpriority="high" poster="assets/city-pro/view-01.jpg" camera-controls disable-zoom touch-action="pan-y" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" interpolation-decay="120" alt="Moto elétrica Eco-speed em visualização 3D interativa"><div class="viewer-progress" slot="progress-bar"></div></model-viewer>
   <header class="nav" id="top">
-    <a class="logo" id="logoBtn" href="#top" aria-label="Eco-speed, início"><img src="assets/ecospeed-logo.png" alt="Eco-Speed Rolândia"></a>
+    <a class="logo" id="logoBtn" href="#top" aria-label="Eco-speed, início"><img src="assets/ecospeed-logo.png" alt="Eco-Speed Rolândia" width="720" height="245" fetchpriority="high" decoding="async"></a>
     <div class="nav-right">
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span class="menu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MENU</span></button>
       <a class="shop-btn" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">TENHO INTERESSE</a>
@@ -95,7 +99,7 @@
     <section class="about-section section-pad" id="sobre" aria-labelledby="aboutTitle">
       <div class="section-kicker"><span>02 / SOBRE A ECOSPEED</span><span>ROLÂNDIA · PARANÁ</span></div>
       <div class="about-layout">
-        <figure class="about-visual"><img src="assets/ecospeed-fachada.png" alt="Fachada da loja Eco-Speed Rolândia" loading="lazy"><span class="about-visual-label"><i></i> MOBILIDADE ELÉTRICA</span><span class="about-visual-index">ECO-SPEED / ROLÂNDIA</span></figure>
+        <figure class="about-visual"><img src="assets/ecospeed-fachada.jpg" alt="Fachada da loja Eco-Speed Rolândia" width="971" height="1620" loading="lazy" decoding="async"><span class="about-visual-label"><i></i> MOBILIDADE ELÉTRICA</span><span class="about-visual-index">ECO-SPEED / ROLÂNDIA</span></figure>
         <div class="about-copy"><span class="eyebrow"><i></i> SOBRE A ECOSPEED</span><h2 id="aboutTitle">O futuro da mobilidade está mais perto de você.</h2><p>A Ecospeed Rolândia é dedicada à mobilidade elétrica, oferecendo uma nova maneira de se locomover com praticidade, economia e inovação.</p><p>Acreditamos que o futuro da mobilidade está em soluções mais inteligentes para o dia a dia. Por isso, nossos modelos de motos elétricas unem tecnologia, estilo e funcionalidade para quem busca uma alternativa moderna de transporte.</p><p>Venha conhecer nossos modelos e descubra uma nova experiência sobre duas rodas.</p><div class="about-pillars"><span><b>01</b> Economia</span><span><b>02</b> Tecnologia</span><span><b>03</b> Mobilidade</span></div><blockquote>Sua próxima jornada começa aqui.</blockquote><div class="about-actions"><a class="button-primary" href="#linha">Conheça nossos modelos <span aria-hidden="true">↗</span></a><a class="button-quiet" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Entre em contato</a></div></div>
       </div>
     </section>
