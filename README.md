@@ -1,16 +1,17 @@
-# Eco-speed
+# Eco-speed Rolândia
 
-Página conceitual responsiva para a linha de motos elétricas Eco-speed.
+Página responsiva para apresentar a linha de motos elétricas Eco-speed.
 
-## Abrir
+## Abrir localmente
 
-Abra `index.html` em um navegador. Também pode servir esta pasta com `python -m http.server 8000` e acessar `http://localhost:8000`.
+Inicie um servidor nesta pasta com `python -m http.server 8000` e acesse `http://localhost:8000`. Sirva a pasta por HTTP para que o navegador permita carregar os arquivos do visualizador 3D; abrir o HTML diretamente como arquivo local pode bloquear esse carregamento.
 
-## Visualizador 360°
+## Experiência
 
-A página usa os três arquivos GLB da pasta e o componente `<model-viewer>` da CDN oficial do Google. Arraste ou toque na moto para girar; o ângulo também acompanha a rolagem. O modelo inicial carrega primeiro e os outros são baixados quando selecionados.
+- A página inicial usa imagens estáticas dos modelos. O visualizador 3D e o arquivo GLB de aproximadamente 100 MB só carregam quando a pessoa escolhe **Ver modelo 360°**.
+- No visualizador, arraste para girar e use o zoom para observar a moto. A seta **Voltar ao início** retorna à apresentação.
+- Modelos, autonomia estimada, contato via WhatsApp, informações da loja, avaliações do Google e uma narrativa histórica com fonte primária estão incluídos.
+- As autonomias são estimativas ilustrativas e precisam ser substituídas por dados comerciais confirmados antes da publicação.
+- Não há formulário de coleta: as ações de contato abrem o WhatsApp.
 
-Cada arquivo GLB tem cerca de 100 MB, então o primeiro carregamento pode levar algum tempo conforme a conexão.
-## Dados ilustrativos
-
-As autonomias de 80 km (City Pro), 65 km (Mini Urban) e 95 km (Sport E1) são estimativas conceituais criadas para esta demonstração, não especificações comerciais verificadas. Substitua esses números pelos dados homologados antes de usar o site para venda. O formulário é demonstrativo e não envia nem armazena dados.
+Os arquivos 3D originais foram mantidos na pasta do projeto. A experiência inicial não os baixa.

@@ -3,114 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#06111F">
-  <meta name="description" content="Explore a linha de motos elétricas Eco-speed em uma apresentação interativa 360 graus.">
-  <title>ECO-SPEED — Mobilidade elétrica</title>
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Conheça os modelos Eco-speed em Rolândia e explore cada moto em uma visualização 360° sob demanda.">
+  <title>ECO-SPEED — Mobilidade elétrica em Rolândia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="showroom.css">
-  <link rel="stylesheet" href="institutional.css">
-  <link rel="stylesheet" href="mobile.css">
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <script defer src="script.js"></script>
-  <script defer src="viewer3d.js"></script>
-  <script defer src="institutional.js"></script>
 </head>
-<body class="ready" data-model="city-pro">
-  <canvas id="gl" tabindex="0" aria-hidden="true"></canvas>
-<div class="showroom-atmosphere" aria-hidden="true"><span class="showroom-glow showroom-glow-cyan"></span><span class="showroom-glow showroom-glow-green"></span><span class="showroom-floor-grid"></span><span class="showroom-floor-ring"></span></div>
-  <model-viewer id="bikeViewer" loading="eager" camera-controls disable-zoom touch-action="pan-y" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" interpolation-decay="120" alt="Moto elétrica Eco-speed em visualização 3D interativa"><div class="viewer-progress" slot="progress-bar"></div></model-viewer>
-  <header class="nav" id="top">
-    <a class="logo" id="logoBtn" href="#top" aria-label="Eco-speed, início"><img src="assets/ecospeed-logo.png" alt="Eco-Speed Rolândia"></a>
-    <div class="nav-right">
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span class="menu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MENU</span></button>
-      <a class="shop-btn" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">TENHO INTERESSE</a>
-    </div>
+<body>
+  <header class="site-header" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Eco-speed, início">ECO<span>·</span>SPEED<small>ROLÂNDIA</small></a>
+    <nav class="main-nav" aria-label="Navegação principal"><a href="#modelos">Modelos</a><a href="#loja">A loja</a><a href="#visite">Localização</a><a href="#avaliacoes">Avaliações</a><a href="#historia">Nossa história</a></nav>
+
   </header>
-  <nav class="menu-drawer" id="menuDrawer" aria-label="Navegação das seções">
-    <button data-target="top">Início <span>01</span></button>
-    <button data-target="linha">Modelos <span>02</span></button>
-    <button data-target="sobre">Sobre <span>03</span></button>
-    <button data-target="avaliacoes">Avaliações <span>04</span></button>
-    <button data-target="localizacao">Localização <span>05</span></button>
-    <button data-target="contato">Contato <span>06</span></button>
-  </nav>
 
-  <section class="overlay hero is-visible" id="hero" aria-label="Apresentação da moto selecionada">
-    <div class="hero-top"><span class="eyebrow"><i></i> ROLÂNDIA · PARANÁ</span><span class="model-counter" id="modelCounter">01 / 03</span></div>
-    <div class="model-selector" role="group" aria-label="Escolha sua moto">
-  <div class="model-selector-heading"><span class="model-selector-label">NOSSOS MODELOS</span><span class="model-selector-count">01 — 03</span></div>
-  <div class="model-selector-buttons">
-    <button type="button" data-model-choice="city-pro" aria-pressed="true"><span class="selector-number">01</span><span class="selector-name">CITY PRO</span><span class="selector-mark" aria-hidden="true">↗</span></button>
-    <button type="button" data-model-choice="mini-urban" aria-pressed="false"><span class="selector-number">02</span><span class="selector-name">MINI URBAN</span><span class="selector-mark" aria-hidden="true">↗</span></button>
-    <button type="button" data-model-choice="sport-e1" aria-pressed="false"><span class="selector-number">03</span><span class="selector-name">SPORT E1</span><span class="selector-mark" aria-hidden="true">↗</span></button>
-  </div>
-</div><div class="hero-title-wrap"><h1 class="title" id="modelTitle">CITY PRO</h1><p class="hero-subtitle" id="modelSubtitle">A cidade em outro ritmo.</p><a class="hero-whatsapp" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Fale com um especialista <span aria-hidden="true">↗</span></a></div>
-    <div class="hero-bottom">
-      <div class="hero-note"><span class="index-mark" id="modelMark">01</span><div><b id="modelName">City Pro</b><small id="modelType">URBANA · ELÉTRICA</small></div></div>
-      <div class="drag-cue"><span class="drag-icon">↔</span><span>CLIQUE E ARRASTE PARA EXPLORAR</span></div>
-      <div class="hero-actions"><button class="arrow-btn" id="prevBtn" aria-label="Moto anterior">←</button><button class="arrow-btn" id="nextBtn" aria-label="Próxima moto">→</button></div>
-    </div>
-    <div class="strip"><i id="progressBar"></i></div>
-  </section>
-
-  <section class="overlay story" id="story" aria-label="Características da moto">
-    <div class="story-icons" id="storyIcons">
-      <button class="s-icon active" data-step="0" aria-label="Autonomia"><span>01</span></button>
-      <button class="s-icon" data-step="1" aria-label="Condução"><span>02</span></button>
-      <button class="s-icon" data-step="2" aria-label="Recarga"><span>03</span></button>
-      <button class="s-icon" data-step="3" aria-label="Linha completa"><span>↗</span></button>
-    </div>
-    <div class="story-copy">
-      <span class="story-tag"><i class="tag-dot"></i><span id="storyTagText">01 — AUTONOMIA</span></span>
-      <h2 class="stitle" id="storyTitleText">MAIS CAMINHO.<br>MENOS PARADAS.</h2>
-      <p class="story-body" id="storyBody">Uma proposta elétrica para atravessar a rotina com leveza e praticidade.</p>
-      <div class="story-range"><strong id="storyRange">80</strong><span>KM*</span><small>autonomia estimada</small></div>
-    </div>
-  </section>
-
-  <section class="overlay manifesto" id="manifesto" aria-label="Manifesto Eco-speed">
-    <div class="manifesto-copy"><span class="eyebrow"><i></i> MOBILIDADE QUE ACOMPANHA VOCÊ</span><h2>A cidade muda<br>quando o caminho<br>segue o seu <em>ritmo.</em></h2><p>Silenciosa, elétrica e feita para os trajetos que fazem parte do seu dia.</p></div>
-    <span class="manifesto-index">ECO-SPEED · 2026</span>
-  </section>
-
-  <section class="overlay lineup" id="lineup" aria-label="Escolha seu modelo">
-    <div class="lineup-head"><span class="eyebrow"><i></i> ENCONTRE O SEU RITMO</span><h2>Uma linha.<br><em>Três caminhos.</em></h2></div>
-    <div class="lineup-cards" id="lineupCards"></div>
-    <span class="lineup-foot">SELECIONE UM MODELO PARA EXPLORAR · VISUALIZAÇÃO 360°</span>
-  </section>
-
-  <div id="track" aria-hidden="true"></div>
-
-  <main class="after-story">
-<section class="range-section section-pad" id="linha">
-      <div class="section-kicker"><span>01 / A LINHA</span><span>TRÊS MODELOS ECO-SPEED</span></div>
-      <div class="range-heading"><h2>Conheça cada<br><em>possibilidade.</em></h2><p>*Autonomias ilustrativas desta demonstração. A autonomia real varia conforme as condições de uso e a configuração final do veículo.</p></div>
-      <div class="range-grid" id="rangeGrid"></div>
-    </section>
-    <section class="about-section section-pad" id="sobre" aria-labelledby="aboutTitle">
-      <div class="section-kicker"><span>02 / SOBRE A ECOSPEED</span><span>ROLÂNDIA · PARANÁ</span></div>
-      <div class="about-layout">
-        <figure class="about-visual"><img src="assets/ecospeed-fachada.png" alt="Fachada da loja Eco-Speed Rolândia" loading="lazy"><span class="about-visual-label"><i></i> MOBILIDADE ELÉTRICA</span><span class="about-visual-index">ECO-SPEED / ROLÂNDIA</span></figure>
-        <div class="about-copy"><span class="eyebrow"><i></i> SOBRE A ECOSPEED</span><h2 id="aboutTitle">O futuro da mobilidade está mais perto de você.</h2><p>A Ecospeed Rolândia é dedicada à mobilidade elétrica, oferecendo uma nova maneira de se locomover com praticidade, economia e inovação.</p><p>Acreditamos que o futuro da mobilidade está em soluções mais inteligentes para o dia a dia. Por isso, nossos modelos de motos elétricas unem tecnologia, estilo e funcionalidade para quem busca uma alternativa moderna de transporte.</p><p>Venha conhecer nossos modelos e descubra uma nova experiência sobre duas rodas.</p><div class="about-pillars"><span><b>01</b> Economia</span><span><b>02</b> Tecnologia</span><span><b>03</b> Mobilidade</span></div><blockquote>Sua próxima jornada começa aqui.</blockquote><div class="about-actions"><a class="button-primary" href="#linha">Conheça nossos modelos <span aria-hidden="true">↗</span></a><a class="button-quiet" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Entre em contato</a></div></div>
+  <main>
+    <section class="product-hero" id="modelos" aria-labelledby="modelTitle">
+      <div class="hero-copy">
+        <div class="hero-eyebrow-row"><p class="eyebrow"><span></span> ECO-SPEED · ROLÂNDIA, PARANÁ</p><a class="header-contact" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Fale com a loja <span aria-hidden="true">↗</span></a></div>
+        <div class="model-picker" role="group" aria-label="Escolha um modelo">
+          <button type="button" data-model-choice="city-pro" aria-pressed="true"><span class="picker-label"><b>01</b> City Pro</span><img src="assets/models-home/thumb-city-pro.png" alt="" loading="lazy"></button>
+          <button type="button" data-model-choice="mini-urban" aria-pressed="false"><span class="picker-label"><b>02</b> Mini Urban</span><img src="assets/models-home/thumb-mini-urban.png" alt="" loading="lazy"></button>
+          <button type="button" data-model-choice="sport-e1" aria-pressed="false"><span class="picker-label"><b>03</b> Sport E1</span><img src="assets/models-home/thumb-sport-e1.png" alt="" loading="lazy"></button>
+        </div>
+        <p class="model-category" id="modelCategory">URBANA · ELÉTRICA</p>
+        <h1 id="modelTitle">City Pro</h1>
+        <p class="model-subtitle" id="modelSubtitle">A cidade em outro ritmo.</p>
+        <p class="model-description" id="modelDescription">Linhas firmes e presença marcante para fazer dos trajetos cotidianos uma nova experiência.</p>
+        <div class="model-facts"><div><strong id="modelRange">80</strong><span>KM* DE AUTONOMIA ESTIMADA</span></div><p>*Estimativa ilustrativa. A autonomia real depende das condições de uso e da configuração final.</p></div>
+        <div class="hero-actions"><button class="button-primary" id="openViewer" type="button">Ver modelo 360° <span aria-hidden="true">↗</span></button><a class="text-link" data-model-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Tenho interesse neste modelo</a></div>
       </div>
+      <div class="product-visual" aria-live="polite">
+        <img id="modelImage" src="assets/models-home/city-pro.png" alt="Vista lateral da moto elétrica City Pro" fetchpriority="high">
+        <span class="visual-index" id="visualIndex">01 / 03</span>
+        <span class="visual-label">MOBILIDADE ELÉTRICA</span>
+      </div>
+      <a class="scroll-cue" href="#loja"><span aria-hidden="true">↓</span> Conheça a Eco-speed</a>
     </section>
-    <section class="reviews-section section-pad" id="avaliacoes" aria-labelledby="reviewsTitle">
-      <div class="section-kicker"><span>03 / EXPERIÊNCIAS</span><span>AVALIAÇÕES DO GOOGLE</span></div>
-      <div class="reviews-layout"><div class="reviews-heading"><span class="eyebrow"><i></i> A VOZ DOS CLIENTES</span><h2 id="reviewsTitle">A confiança de quem já escolheu a Ecospeed.</h2><p>Veja o que nossos clientes dizem sobre suas experiências.</p><a class="button-primary" href="https://www.google.com/maps/search/?api=1&query=Ecospeed%20Rol%C3%A2ndia&query_place_id=ChIJD4eQNM2n7JQRtMGTHHnLtpk" target="_blank" rel="noopener noreferrer">Ver todas as avaliações no Google <span aria-hidden="true">↗</span></a></div><div class="reviews-content" id="reviewsContent" aria-live="polite"><div class="reviews-empty"><span class="google-mark" aria-hidden="true">G</span><div><b>Avaliações no Google</b><p>Consulte a nota e os comentários atualizados diretamente na ficha oficial da Ecospeed.</p></div><a href="https://www.google.com/maps/contrib/101379277884271966872/place/ChIJD4eQNM2n7JQRtMGTHHnLtpk/@-23.3713329,-51.6543618,11z/data=!4m6!1m5!8m4!1e1!2s101379277884271966872!3m1!1e1?hl=pt-BR&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Abrir a página de avaliação compartilhada no Google">VER LINK COMPARTILHADO <span aria-hidden="true">↗</span></a></div></div></div>
+
+    <section class="store-section" id="loja">
+      <div class="store-image"><img src="assets/ecospeed-fachada.png" alt="Fachada da loja Eco-speed Rolândia" loading="lazy"></div>
+      <div class="store-copy"><p class="eyebrow"><span></span> PERTO DE VOCÊ</p><h2>Uma nova forma de se mover, aqui em <em>Rolândia.</em></h2><p>Conheça a linha Eco-speed e converse com a equipe da loja para encontrar o modelo ideal para sua rotina.</p><a class="button-outline" href="#visite">Encontre a loja <span aria-hidden="true">↓</span></a></div>
     </section>
-    <section class="location-section section-pad" id="localizacao" aria-labelledby="locationTitle">
-      <div class="section-kicker"><span>04 / VISITE</span><span>ROLÂNDIA · PARANÁ</span></div>
-      <div class="location-heading"><div><span class="eyebrow"><i></i> NOSSA LOCALIZAÇÃO</span><h2 id="locationTitle">Venha conhecer nossa loja.</h2></div><p>Estamos prontos para apresentar a você uma nova experiência em mobilidade elétrica. Visite nossa loja e conheça de perto nossos modelos.</p></div>
-      <div class="location-layout"><div class="location-info"><span class="location-pin" aria-hidden="true">⌖</span><small>ECOSPEED ROLÂNDIA</small><h3>Mobilidade elétrica, perto de você.</h3><p>Rolândia · Paraná</p><a class="button-primary" href="https://www.google.com/maps/dir/?api=1&destination=Ecospeed%20Rol%C3%A2ndia&destination_place_id=ChIJD4eQNM2n7JQRtMGTHHnLtpk" target="_blank" rel="noopener noreferrer">Como chegar <span aria-hidden="true">↗</span></a><a class="location-listing" href="https://www.google.com/maps/search/?api=1&query=Ecospeed%20Rol%C3%A2ndia&query_place_id=ChIJD4eQNM2n7JQRtMGTHHnLtpk" target="_blank" rel="noopener noreferrer">Ver ficha da loja no Google Maps</a></div><div class="map-frame"><iframe title="Mapa da Ecospeed Rolândia no Google Maps" src="https://www.google.com/maps?q=place_id%3AChIJD4eQNM2n7JQRtMGTHHnLtpk&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><span class="map-caption"><i></i> MAPA INTERATIVO · GOOGLE MAPS</span></div></div>
+
+    <section class="visit-section" id="visite">
+      <div><p class="eyebrow"><span></span> ROLÂNDIA · PARANÁ</p><h2>Venha conhecer de perto.</h2><p>Fale com a Eco-speed ou abra a localização da loja no Google Maps.</p><a class="button-primary" href="https://www.google.com/maps/dir/?api=1&destination=Ecospeed%20Rol%C3%A2ndia&destination_place_id=ChIJD4eQNM2n7JQRtMGTHHnLtpk" target="_blank" rel="noopener noreferrer">Como chegar <span aria-hidden="true">↗</span></a></div>
+      <div class="map-frame"><iframe title="Localização da Eco-speed Rolândia no Google Maps" src="https://www.google.com/maps?q=place_id%3AChIJD4eQNM2n7JQRtMGTHHnLtpk&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </section>
-<section class="final-cta" id="contato" aria-label="Fale com a Ecospeed"><div><span class="eyebrow"><i></i> SUA PRÓXIMA JORNADA</span><h2>Pronto para mudar<br>o seu <em>ritmo?</em></h2></div><a class="button-primary" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Fale com a Ecospeed <span aria-hidden="true">↗</span></a></section>
-    <footer class="footer"><a class="logo" href="#top">ECO-SPEED<sup>™</sup></a><span>MOBILIDADE ELÉTRICA · ROLÂNDIA</span><a href="#top">VOLTAR AO TOPO ↑</a><small>© 2026 ECOSPEED. Todos os direitos reservados.</small></footer>
-  </main>
-  <a class="whatsapp-float" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer" aria-label="Fale com a Ecospeed pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15 15 0 0 0 3.1 23.5L1 31l7.7-2A15 15 0 1 0 16 .8Zm0 27.3a12.2 12.2 0 0 1-6.2-1.7l-.4-.2-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 1 1 16 28.1Zm6.7-9.2c-.4-.2-2.3-1.1-2.7-1.2s-.6-.2-.9.2-1 1.2-1.3 1.5-.5.3-.9.1a10.1 10.1 0 0 1-3-1.8 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.7s0-.5 0-.7-.9-2.2-1.2-3-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5s-1.4 1.3-1.4 3.2 1.4 3.7 1.6 4 2.8 4.2 6.8 5.9c.9.4 1.6.6 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.3-.9 2.6-1.8s.3-1.6.2-1.8-.3-.3-.7-.5Z"/></svg></a>
+    <section class="reviews-section" id="avaliacoes" aria-labelledby="reviewsTitle">
+      <div class="reviews-heading"><p class="eyebrow"><span></span> 04 / AVALIAÇÕES NO GOOGLE</p><h2 id="reviewsTitle">A experiência de quem já escolheu.</h2><p>Leia opiniões de clientes e veja outras avaliações diretamente no perfil da Eco-speed no Google.</p><a class="button-outline" href="https://www.google.com/maps/search/?api=1&query=Ecospeed%20Rol%C3%A2ndia&query_place_id=ChIJD4eQNM2n7JQRtMGTHHnLtpk" target="_blank" rel="noopener noreferrer">Ver todas as avaliações <span aria-hidden="true">↗</span></a></div>
+      <article class="review-card"><div class="review-source"><span class="google-mark" aria-hidden="true">G</span><div><b>Avaliação no Google</b><span class="review-stars" aria-label="5 estrelas">★★★★★</span></div><span class="review-check" aria-label="Avaliação publicada">✓</span></div><blockquote>“Minha experiência com a EcoSpeed foi excelente! Produtos de qualidade, atendimento da Hadassa foi atencioso e o melhor preço muito bom. Estou muito satisfeita com a minha escolha e recomendo a todos. Superou minhas expectativas!”</blockquote><div class="review-author"><span>M</span><div><b>Marilisa Zinnato</b><small>Cliente Eco-speed</small></div></div></article>
+    </section>
+
+    <section class="brand-story" id="historia" aria-labelledby="storyTitle">
+      <p class="eyebrow"><span></span> 05 / UMA HISTÓRIA EM MOVIMENTO</p>
+      <div class="brand-story-layout">
+        <div class="brand-story-copy"><h2 id="storyTitle">Uma ideia antiga.<br><em>Novos caminhos.</em></h2><p>As duas rodas elétricas nasceram de uma ideia que atravessou gerações: usar a energia para seguir em frente de outro jeito. Em Rolândia, a Eco-speed aproxima essa história da rotina de hoje — com modelos para conhecer, perguntas para responder e caminhos para escolher.</p><a class="story-source" href="https://patents.google.com/patent/US552271A/en" target="_blank" rel="noopener noreferrer">A patente de bicicleta elétrica de Ogden Bolton Jr., concedida nos EUA em 1895 <span aria-hidden="true">↗</span></a></div>
+        <div class="story-timeline"><article><span class="story-year">1895</span><div><h3>Uma ideia ganha forma</h3><p>Ogden Bolton Jr. recebe uma patente nos Estados Unidos para uma bicicleta elétrica com motor integrado à roda traseira.</p></div></article><div class="story-connector" aria-hidden="true"></div><article><span class="story-year">HOJE</span><div><h3>A próxima etapa é sua</h3><p>Na Eco-speed Rolândia, a conversa continua perto de você: conhecer os modelos, entender a recarga e descobrir qual combina com o seu percurso.</p></div></article></div>
+      </div>
+      <div class="brand-story-foot"><span>DE UMA IDEIA PIONEIRA AO PRÓXIMO TRAJETO</span><a href="#inicio">Voltar ao início ↑</a></div>
+    </section>  </main>
+
+  <footer class="site-footer"><a class="brand" href="#inicio">ECO<span>·</span>SPEED<small>ROLÂNDIA</small></a><span>MOBILIDADE ELÉTRICA · ROLÂNDIA</span><a href="#inicio">Voltar ao início ↑</a><small>© 2026 Eco-speed Rolândia</small></footer>
+  <a class="whatsapp-float" data-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer" aria-label="Fale com a Eco-speed pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15 15 0 0 0 3.1 23.5L1 31l7.7-2A15 15 0 1 0 16 .8Zm0 27.3a12.2 12.2 0 0 1-6.2-1.7l-.4-.2-4.6 1.2 1.2-4.5-.3-.5A12.3 12.3 0 1 1 16 28.1Zm6.7-9.2c-.4-.2-2.3-1.1-2.7-1.2s-.6-.2-.9.2-1 1.2-1.3 1.5-.5.3-.9.1a10.1 10.1 0 0 1-3-1.8 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.7s0-.5 0-.7-.9-2.2-1.2-3-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5s-1.4 1.3-1.4 3.2 1.4 3.7 1.6 4 2.8 4.2 6.8 5.9c.9.4 1.6.6 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.3-.9 2.6-1.8s.3-1.6.2-1.8-.3-.3-.7-.5Z"/></svg></a>
+
+  <section class="viewer-screen" id="viewerScreen" aria-label="Visualizador 3D" aria-hidden="true" inert>
+    <button class="back-button" id="closeViewer" type="button"><span aria-hidden="true">←</span> Voltar ao início</button>
+    <div class="viewer-heading"><p class="eyebrow"><span></span> VISUALIZAÇÃO INTERATIVA</p><h2 id="viewerTitle">City Pro</h2><p>Arraste para girar e ver a moto de todos os ângulos.</p></div>
+    <div class="viewer-stage" id="viewerStage"><div class="viewer-placeholder" id="viewerPlaceholder"><span class="loader-ring"></span><p id="viewerStatus">Preparando visualizador 3D…</p><small>O modelo é carregado apenas quando você abre esta visualização.</small></div></div>
+    <div class="viewer-controls"><span><i></i> ARRASTE PARA GIRAR</span><span>Pinça ou use o scroll para aproximar</span><a data-viewer-whatsapp href="https://api.whatsapp.com/send/?phone=554391783031&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer">Fale com a loja ↗</a></div>
+  </section>
 </body>
 </html>
