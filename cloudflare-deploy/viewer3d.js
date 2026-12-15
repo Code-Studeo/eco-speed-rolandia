@@ -1,9 +1,9 @@
 customElements.whenDefined('model-viewer').then(() => {
 (() => {
   const models = {
-    'city-pro': { name: 'City Pro', src: 'Meshy_AI_Ecospeed_Electric_Scooter_20261211_image-to-3d-texture.glb' },
-    'mini-urban': { name: 'Mini Urban', src: '.glb' },
-    'sport-e1': { name: 'Sport E1', src: 'Meshy_AI_Sport_E1_Electric_Scooter_20261211_image-to-3d-texture.glb' }
+    'city-pro': { name: 'City Pro', src: 'Meshy_AI_Ecospeed_Electric_Scooter_20261211_image-to-3d-texture.glb', poster: 'assets/city-pro/view-01.jpg' },
+    'mini-urban': { name: 'Mini Urban', src: '.glb', poster: 'assets/mini-urban/view-01.jpg' },
+    'sport-e1': { name: 'Sport E1', src: 'Meshy_AI_Sport_E1_Electric_Scooter_20261211_image-to-3d-texture.glb', poster: 'assets/sport-e1/view-01.jpg' }
   };
   const viewer = document.querySelector('#bikeViewer');
   const progress = viewer.querySelector('.viewer-progress');
@@ -15,6 +15,7 @@ customElements.whenDefined('model-viewer').then(() => {
     const model = models[key];
     if (!model || viewer.dataset.model === key) return;
     viewer.dataset.model = key;
+    viewer.poster = model.poster;
     viewer.src = model.src;
       viewer.alt = model.name + ', modelo elÃ©trico Eco-speed em visualizaÃ§Ã£o 3D interativa';
     progress.style.setProperty('--load-progress', '0%');

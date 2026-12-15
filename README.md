@@ -8,7 +8,7 @@ Inicie um servidor nesta pasta com `python -m http.server 8000` e acesse `http:/
 
 ## Experiência
 
-- A página inicial usa imagens estáticas dos modelos. O visualizador 3D e o arquivo GLB de aproximadamente 100 MB só carregam quando a pessoa escolhe **Ver modelo 360°**.
+- A página inicial usa imagens estáticas dos modelos. O visualizador 3D e o arquivo GLB do modelo escolhido carregam somente quando a pessoa escolhe **Ver modelo 360°**.
 - No visualizador, arraste para girar e use o zoom para observar a moto. A seta **Voltar ao início** retorna à apresentação.
 - Modelos, autonomia estimada, contato via WhatsApp, informações da loja, avaliações do Google e uma narrativa histórica com fonte primária estão incluídos.
 - As autonomias são estimativas ilustrativas e precisam ser substituídas por dados comerciais confirmados antes da publicação.
